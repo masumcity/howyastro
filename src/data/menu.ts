@@ -340,7 +340,7 @@ export const categories: Category[] = [
         price: 80,
         cnname: "珍珠",
         cndescription: "經典Q彈珍珠。",
-        image: "/images/topping/1.jpg",
+        image: "/images/topping/1.webp",
       },
       {
         name: "Coconut Jelly",
@@ -348,7 +348,7 @@ export const categories: Category[] = [
         price: 80,
         cnname: "椰果",
         cndescription: "清爽有嚼勁的椰果。",
-        image: "/images/topping/2.jpg",
+        image: "/images/topping/2.webp",
       },
       {
         name: "Bursting Mango Boba",
@@ -356,7 +356,7 @@ export const categories: Category[] = [
         price: 80,
         cnname: "爆爆芒果珍珠",
         cndescription: "入口爆開的芒果風味。",
-        image: "/images/topping/3.jpg",
+        image: "/images/topping/3.webp",
       },
       {
         name: "Bursting Lychee Boba",
@@ -364,7 +364,7 @@ export const categories: Category[] = [
         price: 80,
         cnname: "爆爆荔枝珍珠",
         cndescription: "清甜荔枝風味爆爆珠。",
-        image: "/images/topping/4.jpg",
+        image: "/images/topping/4.webp",
       },
       {
         name: "Bursting Strawberry Boba",
@@ -372,7 +372,7 @@ export const categories: Category[] = [
         price: 80,
         cnname: "爆爆草莓珍珠",
         cndescription: "酸甜草莓風味爆爆珠。",
-        image: "/images/topping/5.jpg",
+        image: "/images/topping/5.webp",
       },
     ],
   },
