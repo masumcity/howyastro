@@ -49,6 +49,8 @@ const contact = [
               alt="HowYa"
               width="162"
               height="44"
+              loading="lazy"
+              decoding="async"
               class="h-10 w-auto"
             />
           </div>
@@ -60,6 +62,8 @@ const contact = [
             {socials.map((s) => (
               <a
                 href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center text-gold-300 transition-all duration-300 hover:bg-gold-500 hover:text-ink-950 hover:-translate-y-1"
                 aria-label={s.name}
               >
