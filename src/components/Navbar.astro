@@ -1,0 +1,154 @@
+---
+const links = [
+  { label: "Home", href: "#hero" },
+  { label: "Menus", href: "#menus" },
+  { label: "About Us", href: "#about" },
+  { label: "Franchise", href: "#franchise" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<nav
+  id="site-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b bg-ink-950/80 backdrop-blur-sm border-gold-500/15"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 md:h-20">
+      <div class="w-full flex flex-wrap items-center justify-between gap-8">
+        <a href="/" class="flex items-center gap-2 group">
+          <img src="/images/logo.webp" alt="HowYa logo" />
+        </a>
+        <button
+          id="menu-toggle"
+          class="lg:hidden p-2.5 rounded-xl transition-all duration-300 text-gold-200 hover:bg-gold-500/10"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle menu"
+        >
+          <svg
+            id="menu-icon-open"
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            ></path>
+          </svg>
+          <svg
+            id="menu-icon-close"
+            class="w-6 h-6 hidden"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18 18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+        <div class="hidden lg:flex items-center gap-1">
+          {links.map((link, i) => (
+            <a
+              href={link.href}
+              data-nav-link={link.href.slice(1)}
+              class:list={[
+                "px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300",
+                i === 0
+                  ? "bg-gold-500/15 text-gold-200 font-semibold"
+                  : "text-stone-300 hover:bg-gold-500/10 hover:text-gold-200",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-gold-500/15 bg-ink-900/95 backdrop-blur-md"
+  >
+    <div class="px-4 py-4 space-y-1">
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          data-mobile-link={link.href.slice(1)}
+          class:list={[
+            "block px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300",
+            i === 0
+              ? "bg-gold-500/15 text-gold-200 font-semibold"
+              : "text-stone-300 hover:bg-gold-500/10 hover:text-gold-200",
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById("site-nav")!;
+  const toggle = document.getElementById("menu-toggle")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const iconOpen = document.getElementById("menu-icon-open")!;
+  const iconClose = document.getElementById("menu-icon-close")!;
+  const navLinks =
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+  const mobileLinks =
+    document.querySelectorAll<HTMLAnchorElement>("[data-mobile-link]");
+  const sections = ["hero", "menus", "about", "franchise", "contact"];
+
+  toggle.addEventListener("click", () => {
+    const open = menu.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+    iconOpen.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+  });
+  mobileLinks.forEach((link) =>
+    link.addEventListener("click", () => toggle.click()),
+  );
+
+  function onScroll() {
+    const y = window.scrollY;
+    nav.classList.toggle("bg-ink-950/95", y > 50);
+    nav.classList.toggle("backdrop-blur-md", y > 50);
+    nav.classList.toggle("border-gold-500/25", y > 50);
+    nav.classList.toggle("shadow-lg", y > 50);
+    nav.classList.toggle("shadow-black/40", y > 50);
+    nav.classList.toggle("bg-ink-950/80", y <= 50);
+    nav.classList.toggle("backdrop-blur-sm", y <= 50);
+    nav.classList.toggle("border-gold-500/15", y <= 50);
+
+    let active = "hero";
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 150 && r.bottom >= 150) {
+          active = id;
+          break;
+        }
+      }
+    }
+    for (const link of [...navLinks, ...mobileLinks]) {
+      const isActive =
+        link.dataset.navLink === active || link.dataset.mobileLink === active;
+      link.classList.toggle("bg-gold-500/15", isActive);
+      link.classList.toggle("text-gold-200", isActive);
+      link.classList.toggle("font-semibold", isActive);
+      link.classList.toggle("text-stone-300", !isActive);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
